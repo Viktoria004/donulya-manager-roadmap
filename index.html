@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дорожная карта менеджера — ДоНуля</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Дорожная карта менеджера-клоузера: цель, правила, лестница денег, сроки, статус думает, оценка звонка и передача в сопровождение.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2E9; --card:#FFFFFF; --ink:#191713; --muted:#615B50;
+    --green:#0E5C46; --green-deep:#0A3D2E; --amber:#C2790F; --red:#9A2D22;
+    --line:rgba(25,23,19,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"Golos Text",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px}
+  h1,h2,.num,.kicker,.big{font-family:"Unbounded",sans-serif}
+  header{padding:72px 0 30px}
+  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700}
+  h1{font-size:clamp(40px,8vw,76px);line-height:.98;font-weight:800;letter-spacing:-.02em;margin:18px 0 0}
+  h1 .hl{color:var(--green)}
+  .lead{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:680px;margin:22px 0 0;font-weight:500}
+  .promise{margin:30px 0 0;padding:20px 24px;background:var(--green-deep);color:#F6F2E9;border-radius:16px;font-size:clamp(17px,2.5vw,22px);font-weight:600;line-height:1.35}
+  .promise b{color:#F4C775}
+  .frame{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--muted);font-size:16.5px}
+  .frame b{color:var(--green-deep)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+  .stat .big{font-weight:800;font-size:clamp(28px,5vw,40px);color:var(--green);line-height:1;letter-spacing:-.02em}
+  .stat .cap{color:var(--muted);font-size:13.5px;margin-top:10px;line-height:1.35}
+  main{padding:18px 0 40px}
+  .step{display:grid;grid-template-columns:78px 1fr;gap:18px;padding:30px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(16px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  .num{font-size:30px;font-weight:700;color:var(--amber);line-height:1}
+  .step h2{font-size:clamp(21px,3.2vw,27px);font-weight:700;letter-spacing:-.01em;line-height:1.08}
+  .step p{color:var(--muted);margin-top:10px;font-size:16.5px}
+  ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  li{position:relative;padding-left:26px;font-size:16.5px}
+  li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+  li b{color:var(--ink)}
+  .pay{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px}
+  .pay .pt{font-size:14px;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .pay ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:p}
+  .pay ol li{counter-increment:p;padding-left:38px;margin:9px 0;font-size:16.5px}
+  .pay ol li::before{content:counter(p);width:24px;height:24px;border-radius:7px;background:var(--green);color:#fff;font-family:"Unbounded";font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;left:0;top:0}
+  .ladder{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .rung{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+  .rung .lvl{font-family:"Unbounded";font-weight:700;font-size:14px;color:#fff;background:var(--green);min-width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .rung:nth-child(2) .lvl{background:var(--amber)}
+  .rung:nth-child(3) .lvl{background:#7C756A}
+  .rung b{font-size:16.5px}
+  .rung span{color:var(--muted);font-size:15px;display:block;margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:500}
+  .chip b{font-family:"Unbounded";font-weight:700;color:var(--green);font-size:15px}
+  .stop{background:#FBEDEB;border:1px solid rgba(154,45,34,.22);border-radius:16px;padding:18px 20px;margin-top:16px}
+  .stop li::before{background:var(--red)}
+  .stop b{color:var(--red)}
+  .note{margin-top:14px;font-weight:600;color:var(--green-deep)}
+  .wh{font-weight:700;margin-top:20px;font-size:16px}
+  .weights{margin-top:14px;display:flex;flex-direction:column;gap:15px}
+  .wtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .wl{font-weight:700;font-size:16px}
+  .wp{font-family:"Unbounded";font-weight:700;color:var(--green);font-size:16px;flex:0 0 auto}
+  .wd{color:var(--muted);font-size:14px;margin-top:3px}
+  .wbar{height:8px;background:rgba(14,92,70,.12);border-radius:6px;overflow:hidden;margin-top:7px}
+  .wbar i{display:block;height:100%;background:var(--green);border-radius:6px}
+  .wrow.key .wp{color:var(--amber)}
+  .wrow.key .wbar i{background:var(--amber)}
+  .wsum{margin-top:16px;font-weight:700;color:var(--green-deep);font-size:16px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .mini b{display:block;color:var(--green-deep);margin-bottom:5px}
+  .mini span{display:block;color:var(--muted);font-size:15px}
+  footer{padding:46px 0 70px;border-top:1px solid var(--line);margin-top:10px}
+  .close{font-family:"Unbounded";font-weight:700;font-size:clamp(24px,4.5vw,40px);letter-spacing:-.02em;line-height:1.05}
+  .close .hl{color:var(--green)}
+  .sig{color:var(--muted);margin-top:14px;font-size:14px}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .step:nth-child(1){animation-delay:.05s}.step:nth-child(2){animation-delay:.1s}.step:nth-child(3){animation-delay:.15s}
+  .step:nth-child(4){animation-delay:.2s}.step:nth-child(5){animation-delay:.25s}.step:nth-child(6){animation-delay:.3s}
+  .step:nth-child(7){animation-delay:.35s}.step:nth-child(8){animation-delay:.4s}.step:nth-child(9){animation-delay:.45s}.step:nth-child(10){animation-delay:.5s}
+  @media (max-width:560px){
+    .stats,.split{grid-template-columns:1fr 1fr}
+    .step{grid-template-columns:1fr;gap:6px}
+    .num{font-size:24px}
+    header{padding-top:46px}
+    .wrap{padding:0 18px}
+  }
+  @media (max-width:420px){.stats,.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">ДоНуля · БФЛ и РДГ</div>
+  <h1>Дорожная карта <span class="hl">менеджера</span></h1>
+  <p class="lead">Что от тебя ждут с первого дня: как брать клиента в работу, вести к оплате, фиксировать результат и не терять деньги.</p>
+  <div class="promise">Твоя задача — <b>довести подходящего клиента до оплаты</b>, подписания и корректной передачи. Быстро, по структуре и без пустых статусов.</div>
+  <div class="frame"><b>Главная рамка:</b> мы продаём уверенно, но не берём в работу всех подряд. Если клиенту реально подходит БФЛ или РДГ — ведём к решению и оплате. Если не подходит — закрываем честно.</div>
+</div></header>
+
+<section class="wrap stats">
+  <div class="stat"><div class="big">5–6</div><div class="cap">реальных консультаций в день — живой разговор, а не просто заявка</div></div>
+  <div class="stat"><div class="big">20%</div><div class="cap">консультаций доходят до договора — рабочий ориентир</div></div>
+  <div class="stat"><div class="big">20</div><div class="cap">договоров со 100 клиентов</div></div>
+  <div class="stat"><div class="big">20</div><div class="cap">продаж в месяц — план, к которому идём</div></div>
+</section>
+
+<main class="wrap">
+  <div class="step">
+    <div class="num">01</div>
+    <div>
+      <h2>Твоя цель — и за что ты получаешь деньги</h2>
+      <p>Ты клоузер. Твоя работа — не просто поговорить, а провести подходящего клиента до понятного денежного результата.</p>
+      <div class="pay">
+        <div class="pt">Сделка закрыта, когда:</div>
+        <ol>
+          <li>клиент <b>оплатил 15 000 ₽</b>;</li>
+          <li>клиент <b>подписал декларацию</b>.</li>
+        </ol>
+      </div>
+      <p class="note">План — 20 продаж в месяц. Если менеджер не делает 12 продаж, мы прощаемся. Если план регулярно не выполняется, пересматриваем роль.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">02</div>
+    <div>
+      <h2>Клиент закреплён за тобой, пока ты ведёшь его к результату</h2>
+      <p>Клиент твой не навсегда. Он закреплен за тобой, пока ты на линии, работаешь по срокам и двигаешь его к оплате.</p>
+      <ul>
+        <li>Взял клиента — <b>работай сразу</b>, не откладывай на потом.</li>
+        <li>Не довёл до оплаты, счета, частичной оплаты или четкого следующего шага — клиент может уйти другому менеджеру.</li>
+        <li>Система и руководитель смотрят не только скорость, но и качество: структуру, боль, презентацию, возражения, фиксацию.</li>
+        <li>Кто довёл до результата корректно — тот и заработал.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">03</div>
+    <div>
+      <h2>Цель каждого звонка — лестница денег</h2>
+      <p>Спускайся по ступеням, но не уходи с пустыми руками. Сначала показываешь ценность, потом ведёшь к оплате.</p>
+      <div class="ladder">
+        <div class="rung"><div class="lvl">1</div><div><b>Полная оплата 15 000 ₽ сегодня</b><span>Главная цель. После оплаты — корректная передача в сопровождение и подписание декларации.</span></div></div>
+        <div class="rung"><div class="lvl">2</div><div><b>Не готов на 15 000? Возьми 990 ₽</b><span>Это частичная фиксация. Она закрепляет клиента и даёт точку для дожима до полной оплаты.</span></div></div>
+        <div class="rung"><div class="lvl">3</div><div><b>Совсем не платит? Счёт + паспорт + дата оплаты</b><span>Это не продажа, а временная фиксация. За 24 часа клиент должен перейти в счёт или частичную оплату.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">04</div>
+    <div>
+      <h2>Статус “думает” есть, но пустого “думает” нет</h2>
+      <p>Клиент может думать, но это не значит, что мы бросили сделку. У статуса должна быть причина, срок и следующий шаг.</p>
+      <ul>
+        <li>Если клиент думает — зафиксируй, <b>что именно мешает</b>: деньги, доверие, семья, страх, имущество, непонимание процедуры.</li>
+        <li>В течение <b>24 часов</b> нужно перевести клиента в счёт и взять паспортные данные либо довести до частичной оплаты 990 ₽.</li>
+        <li>Если клиент назвал дату платежа — ставим счёт, готовим следующий контакт и не оставляем его без касания.</li>
+        <li>“Подумаю, сам вернусь” без причины и даты — это слив, а не рабочий статус.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">05</div>
+    <div>
+      <h2>Как идёт твой день</h2>
+      <ul>
+        <li><b>Пришёл на смену вовремя</b> — в 9:00 или 12:00 по графику. Опоздал — <b>штраф 1000 ₽</b>.</li>
+        <li>Нажал <b>“Я на линии”</b>.</li>
+        <li>Система сама даёт задачи — <b>самое важное по деньгам сверху</b>.</li>
+        <li>Нет срочного по текущим клиентам — падают <b>новые клиенты</b>.</li>
+        <li>Ты не выбираешь лёгких клиентов. Жмёшь <b>“Следующая задача”</b>, система решает порядок.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">06</div>
+    <div>
+      <h2>Сроки, которых от тебя ждут</h2>
+      <div class="chips">
+        <div class="chip">Договор — <b>за 24 часа</b></div>
+        <div class="chip">990 ₽ — <b>за 48 часов</b> после договора</div>
+        <div class="chip">Полная оплата 15 000 ₽ — <b>за 14 дней</b></div>
+        <div class="chip">Ответ на сообщение — <b>за 5 минут</b></div>
+      </div>
+      <p class="note">Не успел — клиент может уйти другому. Успел и довёл корректно — деньги твои.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">07</div>
+    <div>
+      <h2>Как тебя оценивают</h2>
+      <p>После звонков смотрят не только факт оплаты. Важно, как ты дошёл до результата: установил контакт, раскрыл боль, презентовал под потребность, показал выгоду, закрыл на оплату и отработал возражения.</p>
+
+      <p class="wh">Из чего складывается балл звонка:</p>
+      <div class="weights">
+        <div class="wrow">
+          <div class="wtop"><span class="wl">Установление контакта</span><span class="wp">10%</span></div>
+          <div class="wd">Представился, задал рамку разговора, взял инициативу спокойно и уверенно.</div>
+          <div class="wbar"><i style="width:10%"></i></div>
+        </div>
+        <div class="wrow key">
+          <div class="wtop"><span class="wl">Выявление и усиление боли</span><span class="wp">20%</span></div>
+          <div class="wd">Понял, что реально давит на клиента: платежи, семья, приставы, имущество, страх, безысходность.</div>
+          <div class="wbar"><i style="width:20%"></i></div>
+        </div>
+        <div class="wrow">
+          <div class="wtop"><span class="wl">Презентация по потребности</span><span class="wp">15%</span></div>
+          <div class="wd">Показал БФЛ или РДГ не шаблоном, а через задачу клиента.</div>
+          <div class="wbar"><i style="width:15%"></i></div>
+        </div>
+        <div class="wrow key">
+          <div class="wtop"><span class="wl">Лестница денег + выгода</span><span class="wp">20%</span></div>
+          <div class="wd">Показал экономику решения и прошёл по ступеням: 15 000 → 990 → счёт/дата.</div>
+          <div class="wbar"><i style="width:20%"></i></div>
+        </div>
+        <div class="wrow key">
+          <div class="wtop"><span class="wl">Закрытие на оплату сегодня</span><span class="wp">20%</span></div>
+          <div class="wd">Не просто рассказал, а прямо вел к платежу сегодня или к четкой фиксации.</div>
+          <div class="wbar"><i style="width:20%"></i></div>
+        </div>
+        <div class="wrow">
+          <div class="wtop"><span class="wl">Отработка возражений</span><span class="wp">15%</span></div>
+          <div class="wd">Не сдался после “дорого”, “подумаю”, “не верю”, “надо обсудить”.</div>
+          <div class="wbar"><i style="width:15%"></i></div>
+        </div>
+      </div>
+      <p class="wsum">Боль + лестница + закрытие = 60% оценки. Это главное, что влияет на деньги и допуск.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">08</div>
+    <div>
+      <h2>Так нельзя</h2>
+      <p>Жёсткость в продажах не равна хаосу. Уверенно закрываем, но не ломаем клиента, не прячем сделки и не создаём проблемы сопровождению.</p>
+      <ul class="stop">
+        <li>Не бери клиента, если понимаешь, что <b>мы не сможем ему помочь</b>.</li>
+        <li>Не обещай то, что не закреплено в продукте, договоре или утвержденном скрипте.</li>
+        <li>Не советуй клиенту скрывать доход, имущество, сделки или важные факты.</li>
+        <li>Не отпускай клиента “подумать” без причины, даты и следующего шага.</li>
+        <li>Не бросай тяжелых клиентов ради лёгких — это видно в задачах и звонках.</li>
+        <li>Не ставь денежный статус без основания: счёт — только при дате, частичная оплата — только после факта оплаты.</li>
+        <li>Не передавай в сопровождение клиента, который не понял условия, риски и следующий этап.</li>
+        <li>Не груби. Никогда.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">09</div>
+    <div>
+      <h2>Передача в сопровождение — часть продажи</h2>
+      <p>Продажа не заканчивается кнопкой оплаты. Клиент должен быть передан так, чтобы отдел сопровождения мог сразу работать, а не восстанавливать разговор с нуля.</p>
+      <div class="split">
+        <div class="mini"><b>Перед передачей проверь</b><span>анкета, паспортные данные, продукт, оплата, риски, договоренности, следующий шаг.</span></div>
+        <div class="mini"><b>В CRM должно быть понятно</b><span>ситуация клиента, боль, возражения, что обещали, что делать дальше.</span></div>
+      </div>
+      <ul>
+        <li>Клиент должен понимать, что после оплаты его участие не заканчивается: нужны документы, связь и выполнение договорённостей.</li>
+        <li>Если риски не проговорены, сопровождение получит конфликт, а не клиента.</li>
+        <li>Если анкета не заполнена, передачу нельзя считать безопасной.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">10</div>
+    <div>
+      <h2>Как получать больше клиентов и денег</h2>
+      <ul>
+        <li>После каждого звонка — конкретный разбор, что улучшить.</li>
+        <li>Слабое место видно по оценке: контакт, боль, презентация, лестница, закрытие или возражения.</li>
+        <li>Закрываешь текущих вовремя — система даёт больше новых клиентов.</li>
+        <li>Больше качественных звонков → больше оплат → больше денег.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div class="close">Веди клиента по структуре, закрывай на оплату — <span class="hl">и забирай свои деньги.</span></div>
+  <div class="sig">ДоНуля · Дорожная карта менеджера-клоузера</div>
+</div></footer>
+</body>
+</html>
